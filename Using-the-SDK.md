@@ -30,9 +30,23 @@ There are two offer source implementations in the library:
 
 In order to see how they work, please check their default initializer and their documentation, or how the [Sample app uses the builtin source](https://github.com/AppGratis/unlock-ios/blob/master/Sample/Sample/SampleUnlockManager.m#L44). 
 
+## Consuming an offer
+
+The Unlock Manager will provide you a list of available features to redeem, after it has computed if the user is eligible for them at the time of checking.  
+
+If the SDK gives an offer to you in the `pendingOffers` property, it means that all the conditions are met, and you should consume them as soon as possible. You should check this property at least when your app comes in foreground, especially if you've got time-limited offers, as some might become available after your initial check.  
+
+When consuming an offer, you need to:  
+* Look for the `unlockMessage`, [and display it if needed](https://github.com/AppGratis/unlock-ios/blob/master/Sample/Sample/SampleUnlockManager.m#L91).
+* Use your "custom data" as set when configurating the offer in the generator if needed
+* [Save resources](https://github.com/AppGratis/unlock-ios/blob/master/Sample/Sample/SampleUnlockManager.m#L94-L98)
+* [Mark the offer as consumed in the Unlock Manager](https://github.com/AppGratis/unlock-ios/blob/master/Sample/Sample/SampleUnlockManager.m#L100)
+
+As explained lower in this documentation, features will be managed by the library itself. You can still read the features brought by an offer if you want to tell your user about which ones just became available.
+
 ## Getting available features
 
-Once an offer has been redeemed, the SDK will store the available features in a SQLite database, so you can query them at any time. 
+Once an offer has been redeemed, the SDK will store the available features in a SQLite database, so you can query them at any time, by reading the `features` property of the Unlock Manager instance. 
 
 If the feature has an expiration time, the SDK will check it for you. It's your responsibility to check again with the SDK that the feature is still available. You can get a hint of when the feature is set to expire by reading the `remainingLifetime` of the AGUFeature instance.
 
