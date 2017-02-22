@@ -1,6 +1,6 @@
 In order to use the SDK, you will have to:
 * [Integrate the library into your application](https://github.com/AppGratis/unlock-ios#adding-into-your-project)
-* [Generate a JSON offer file](https://github.com/AppGratis/website/wiki/Creating-the-offers)
+* [Generate a JSON offer file](https://github.com/AppGratis/website/wiki/AppGratis-Unlock-:-Creating-the-offers)
 * Implement offer redeeming and feature/resource unlocking
 
 Integration is detailed in the README, so we'll skip that here. We'll also assume that you've already got your offer JSON.  
